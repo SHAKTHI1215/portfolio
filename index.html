@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakthi Bharathi S — Business Analyst & Data Analytics</title>
+<meta name="description" content="Portfolio of Shakthi Bharathi S, MCA student specializing in Business Analytics, SQL, Power BI and Tableau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0A1929;
+    --navy-900:#0D2136;
+    --navy-800:#122C46;
+    --navy-700:#193C5C;
+    --ink-050:#EDF2F7;
+    --slate-400:#8CA0B5;
+    --slate-500:#6E8399;
+    --teal-400:#2DD4BF;
+    --teal-300:#7EE8DA;
+    --amber-400:#F5A623;
+    --line:rgba(237,242,247,0.12);
+    --line-strong:rgba(237,242,247,0.22);
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--navy-950);
+    color:var(--ink-050);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  :focus-visible{
+    outline:2px solid var(--teal-400);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* Background grid texture */
+  .bg-grid{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background-image:
+      linear-gradient(rgba(237,242,247,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,242,247,0.035) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  /* Nav */
+  header.site-nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,25,41,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:0.02em;
+    color:var(--teal-300);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brand .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal-400);
+    box-shadow:0 0 0 3px rgba(45,212,191,0.18);
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate-400);
+  }
+  .nav-links a{
+    text-decoration:none;
+    transition:color 0.2s ease;
+    padding:4px 2px;
+  }
+  .nav-links a:hover{color:var(--ink-050);}
+  .nav-links{
+    display:none;
+  }
+  @media (min-width:720px){
+    .nav-links{display:flex;}
+  }
+
+  /* Section scaffolding */
+  section{
+    padding:96px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-400);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:20px; height:1px;
+    background:var(--teal-400);
+  }
+
+  h2.section-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 38px);
+    letter-spacing:-0.01em;
+    margin-bottom:12px;
+  }
+
+  .section-sub{
+    color:var(--slate-400);
+    max-width:560px;
+    margin-bottom:48px;
+    font-size:15.5px;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding-top:88px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:1.1fr 0.9fr;}
+  }
+
+  .hero-kicker{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate-400);
+    letter-spacing:0.06em;
+    margin-bottom:20px;
+  }
+  .hero-kicker .status{
+    color:var(--teal-400);
+  }
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 60px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--teal-400);}
+
+  .hero p.lede{
+    font-size:17px;
+    color:#C4D0DC;
+    max-width:480px;
+    margin-bottom:32px;
+  }
+
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13.5px;
+    padding:13px 22px;
+    border-radius:6px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary{
+    background:var(--teal-400);
+    color:var(--navy-950);
+    font-weight:500;
+    border:1px solid var(--teal-400);
+  }
+  .btn-primary:hover{transform:translateY(-1px); background:var(--teal-300);}
+  .btn-ghost{
+    border:1px solid var(--line-strong);
+    color:var(--ink-050);
+  }
+  .btn-ghost:hover{border-color:var(--teal-400); color:var(--teal-300);}
+
+  /* Dashboard widget in hero */
+  .dash{
+    background:linear-gradient(180deg, var(--navy-900), var(--navy-800));
+    border:1px solid var(--line-strong);
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .dash-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--slate-500);
+    letter-spacing:0.08em;
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  .dash-head .dots span{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--slate-500); opacity:0.5; margin-left:4px;
+  }
+
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .kpi{
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+  }
+  .kpi .num{
+    font-family:var(--display);
+    font-size:26px;
+    font-weight:700;
+    color:var(--ink-050);
+  }
+  .kpi .num .unit{
+    font-size:14px;
+    color:var(--slate-400);
+    font-weight:500;
+    font-family:var(--mono);
+  }
+  .kpi .lbl{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--slate-400);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  .mini-chart-lbl{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--slate-400);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+
+  .bars{display:flex; align-items:flex-end; gap:6px; height:64px;}
+  .bars .bar{
+    flex:1;
+    background:linear-gradient(180deg, var(--teal-400), rgba(45,212,191,0.25));
+    border-radius:3px 3px 0 0;
+    animation:growUp 1.1s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes growUp{
+    from{transform:scaleY(0); transform-origin:bottom;}
+    to{transform:scaleY(1); transform-origin:bottom;}
+  }
+
+  /* ============ ABOUT ============ */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+  @media (min-width:800px){
+    .about-grid{grid-template-columns:1.3fr 1fr;}
+  }
+  .about-text p{
+    font-size:16px;
+    color:#C4D0DC;
+    margin-bottom:16px;
+    max-width:560px;
+  }
+  .edu-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:14px;
+    background:rgba(255,255,255,0.015);
+  }
+  .edu-card .school{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15.5px;
+    margin-bottom:2px;
+  }
+  .edu-card .deg{
+    color:var(--slate-400);
+    font-size:13.5px;
+    margin-bottom:14px;
+  }
+  .ring-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .ring-row svg{flex-shrink:0;}
+  .ring-num{
+    font-family:var(--mono);
+    font-size:20px;
+    font-weight:500;
+  }
+  .ring-cap{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--slate-400);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  /* ============ SKILLS ============ */
+  .skill-categories{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  @media (min-width:760px){
+    .skill-categories{grid-template-columns:1fr 1fr;}
+  }
+  .skill-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+    background:rgba(255,255,255,0.015);
+    transition:border-color .2s ease, transform .2s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .skill-card:hover{
+    border-color:var(--line-strong);
+    transform:translateY(-2px);
+  }
+  .skill-card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:3px; height:100%;
+    background:var(--card-accent, var(--teal-400));
+  }
+  .skill-card-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .skill-card-icon{
+    width:32px; height:32px;
+    border-radius:8px;
+    background:rgba(45,212,191,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .skill-card-icon svg{display:block;}
+  .skill-card-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15.5px;
+  }
+  .skill-card-desc{
+    font-size:13px;
+    color:var(--slate-400);
+    margin-bottom:16px;
+    line-height:1.55;
+  }
+  .skill-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    color:var(--ink-050);
+  }
+
+  .tool-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:40px;
+    max-width:640px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:12.5px;
+    padding:8px 14px;
+    border:1px solid var(--line-strong);
+    border-radius:20px;
+    color:var(--slate-400);
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .chip:hover{border-color:var(--teal-400); color:var(--teal-300);}
+
+  /* ============ EXPERIENCE / PROJECTS ============ */
+  .panel{
+    border:1px solid var(--line);
+    border-left:2px solid var(--teal-400);
+    border-radius:8px;
+    padding:24px 26px;
+    background:rgba(255,255,255,0.015);
+    margin-bottom:18px;
+  }
+  .panel-head{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .panel-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:18px;
+  }
+  .panel-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--amber-400);
+    letter-spacing:0.03em;
+  }
+  .panel ul{
+    padding-left:18px;
+    color:#C4D0DC;
+    font-size:14.5px;
+  }
+  .panel ul li{margin-bottom:6px;}
+  .stack-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .stack-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    padding:4px 10px;
+    border-radius:4px;
+    background:rgba(45,212,191,0.08);
+    color:var(--teal-300);
+    border:1px solid rgba(45,212,191,0.2);
+  }
+
+  /* ============ CERT LOG ============ */
+  .cert-table{
+    width:100%;
+    border-collapse:collapse;
+    max-width:760px;
+    font-size:14px;
+  }
+  .cert-table tr{
+    border-bottom:1px solid var(--line);
+  }
+  .cert-table tr:last-child{border-bottom:none;}
+  .cert-table td{
+    padding:16px 10px;
+  }
+  .cert-table td:first-child{
+    font-family:var(--mono);
+    color:var(--slate-500);
+    font-size:12px;
+    width:60px;
+  }
+  .cert-table td:last-child{
+    text-align:right;
+    color:var(--slate-400);
+    font-family:var(--mono);
+    font-size:12.5px;
+  }
+  .cert-name{font-weight:500;}
+
+  /* Soft skills */
+  .soft-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    max-width:640px;
+  }
+  @media (min-width:600px){
+    .soft-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  .soft-item{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate-400);
+    text-align:center;
+  }
+
+  /* Footer / contact */
+  footer{
+    padding:80px 0 48px;
+  }
+  .contact-card{
+    background:linear-gradient(180deg, var(--navy-900), var(--navy-950));
+    border:1px solid var(--line-strong);
+    border-radius:14px;
+    padding:48px 36px;
+    text-align:center;
+  }
+  .contact-card h2{
+    font-family:var(--display);
+    font-size:clamp(26px,4vw,34px);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .contact-card p{
+    color:var(--slate-400);
+    max-width:420px;
+    margin:0 auto 28px;
+  }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+  }
+  .foot-note{
+    text-align:center;
+    color:var(--slate-500);
+    font-family:var(--mono);
+    font-size:12px;
+    margin-top:40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-nav">
+  <div class="wrap nav-row">
+    <div class="brand"><span class="dot"></span>SHAKTHI&nbsp;BHARATHI&nbsp;S</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker"><span class="status">● available</span> &nbsp;·&nbsp; MCA, Bharathiar University · 2025–2027</div>
+      <h1>Turning raw data<br>into decisions <span class="accent">worth acting on.</span></h1>
+      <p class="lede">I'm Shakthi Bharathi — an MCA student building a foundation in business analytics, SQL and BI tooling, with an eye for the story a spreadsheet is trying to tell.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:shakthibharathi1215@gmail.com">Email me →</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shakthi-bharathi-9b226b0" target="_blank" rel="noopener">View LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="dash-head">
+        <span>report_overview.pbix</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="num">84.7<span class="unit">%</span></div>
+          <div class="lbl">B.Sc CGPA</div>
+        </div>
+        <div class="kpi">
+          <div class="num">79.3<span class="unit">%</span></div>
+          <div class="lbl">MCA Sem 1</div>
+        </div>
+        <div class="kpi">
+          <div class="num">4</div>
+          <div class="lbl">Certifications</div>
+        </div>
+        <div class="kpi">
+          <div class="num">2</div>
+          <div class="lbl">Internships/Projects</div>
+        </div>
+      </div>
+      <div class="mini-chart-lbl">Focus areas this term</div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar" style="height:85%; animation-delay:0.05s;"></div>
+        <div class="bar" style="height:60%; animation-delay:0.1s;"></div>
+        <div class="bar" style="height:78%; animation-delay:0.15s;"></div>
+        <div class="bar" style="height:70%; animation-delay:0.2s;"></div>
+        <div class="bar" style="height:65%; animation-delay:0.25s;"></div>
+        <div class="bar" style="height:55%; animation-delay:0.3s;"></div>
+        <div class="bar" style="height:90%; animation-delay:0.35s;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="eyebrow">About</div>
+      <h2 class="section-title">Analytical by training, curious by default.</h2>
+      <p>I'm currently pursuing my MCA at Bharathiar University after completing my B.Sc. in Computer Science at RVS College of Arts and Science, Coimbatore. Along the way I've built a habit of asking "what does this number actually mean" before I ask "how do I present it" — which is what pulled me toward business analytics and BI tooling in the first place.</p>
+      <p>I'm looking for opportunities in Business Analysis or Data Analytics, where I can put SQL, Power BI, Tableau and plain analytical thinking to work on real business problems.</p>
+    </div>
+    <div>
+      <div class="edu-card">
+        <div class="school">Bharathiar University</div>
+        <div class="deg">Master of Computer Applications · 2025–2027</div>
+        <div class="ring-row">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+            <circle cx="28" cy="28" r="24" fill="none" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"
+              stroke-dasharray="150.8" stroke-dashoffset="30.9" transform="rotate(-90 28 28)"/>
+          </svg>
+          <div>
+            <div class="ring-num">79.3%</div>
+            <div class="ring-cap">CGPA · Sem 1</div>
+          </div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="school">RVS College of Arts and Science</div>
+        <div class="deg">B.Sc. Computer Science · 2022–2025 · Sulur, Coimbatore</div>
+        <div class="ring-row">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+            <circle cx="28" cy="28" r="24" fill="none" stroke="#F5A623" stroke-width="6" stroke-linecap="round"
+              stroke-dasharray="150.8" stroke-dashoffset="23" transform="rotate(-90 28 28)"/>
+          </svg>
+          <div>
+            <div class="ring-num">84.7%</div>
+            <div class="ring-cap">Final CGPA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Skills</div>
+    <h2 class="section-title">What I bring to a data problem.</h2>
+    <p class="section-sub">Four lenses I reach for when turning a business question into an answer — each backed by coursework, certifications and hands-on builds.</p>
+
+    <div class="skill-categories">
+      <div class="skill-card" style="--card-accent:#2DD4BF;">
+        <div class="skill-card-head">
+          <div class="skill-card-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4C2 2.9 4.7 2 8 2s6 0.9 6 2-2.7 2-6 2-6-0.9-6-2z" stroke="#2DD4BF" stroke-width="1.3"/><path d="M2 4v8c0 1.1 2.7 2 6 2s6-0.9 6-2V4" stroke="#2DD4BF" stroke-width="1.3"/><path d="M2 8c0 1.1 2.7 2 6 2s6-0.9 6-2" stroke="#2DD4BF" stroke-width="1.3"/></svg>
+          </div>
+          <div class="skill-card-title">Querying &amp; Data</div>
+        </div>
+        <div class="skill-card-desc">Getting to the right rows before worrying about the right chart — writing queries and understanding how the data is structured underneath.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">DBMS</span>
+        </div>
+      </div>
+
+      <div class="skill-card" style="--card-accent:#F5A623;">
+        <div class="skill-card-head">
+          <div class="skill-card-icon" style="background:rgba(245,166,35,0.12);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14V8" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round"/><path d="M7 14V3" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round"/><path d="M12 14V6" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="skill-card-title">Visualization &amp; BI</div>
+        </div>
+        <div class="skill-card-desc">Building dashboards and reports that make a business question answerable at a glance, not buried in a spreadsheet.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="skill-card" style="--card-accent:#7EE8DA;">
+        <div class="skill-card-head">
+          <div class="skill-card-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3L2 8l3 5" stroke="#2DD4BF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 3l3 5-3 5" stroke="#2DD4BF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="skill-card-title">Programming &amp; Analysis</div>
+        </div>
+        <div class="skill-card-desc">Comfortable enough in code to automate the repetitive parts and dig into a dataset beyond what a formula bar allows.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">R</span>
+        </div>
+      </div>
+
+      <div class="skill-card" style="--card-accent:#F5A623;">
+        <div class="skill-card-head">
+          <div class="skill-card-icon" style="background:rgba(245,166,35,0.12);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v2M8 12v2M2 8h2M12 8h2" stroke="#F5A623" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="8" r="3.4" stroke="#F5A623" stroke-width="1.4"/></svg>
+          </div>
+          <div class="skill-card-title">Ways of Working</div>
+        </div>
+        <div class="skill-card-desc">Framing a business problem, breaking it into workable pieces and iterating with a team rather than working in a vacuum.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Agile Methodology</span>
+          <span class="skill-tag">Business Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Work</div>
+    <h2 class="section-title">Projects &amp; experience.</h2>
+    <p class="section-sub">Hands-on builds and an internship that pushed me from coursework into shipped features.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Cafe Management System</div>
+        <div class="panel-meta">Personal Project</div>
+      </div>
+      <ul>
+        <li>Built a web-based cafe management application from scratch, covering menu browsing and order flow.</li>
+        <li>Implemented menu customization and customer interaction features on the front end.</li>
+        <li>Designed responsive interfaces and wired up backend functionality to support them.</li>
+      </ul>
+      <div class="stack-row">
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">PHP</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Full Stack Development Intern</div>
+        <div class="panel-meta">Appin Technology, Coimbatore</div>
+      </div>
+      <ul>
+        <li>Worked hands-on with HTML, CSS, JavaScript, Bootstrap and Java on live development tasks.</li>
+        <li>Built responsive web pages and got a first real look at professional software development practices.</li>
+        <li>Collaborated with a team on basic web application development.</li>
+      </ul>
+      <div class="stack-row">
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">Bootstrap</span>
+        <span class="stack-tag">Java</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Core Java Workshop</div>
+        <div class="panel-meta">Appin Technology, Coimbatore</div>
+      </div>
+      <ul>
+        <li>Completed a focused workshop strengthening core Java fundamentals ahead of the internship.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow">Certifications</div>
+    <h2 class="section-title">Continuous learning log.</h2>
+    <table class="cert-table">
+      <tr>
+        <td>01</td>
+        <td class="cert-name">Business Analytics for Beginners</td>
+        <td>Great Learning</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td class="cert-name">Introduction to Power BI</td>
+        <td>Simplilearn</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td class="cert-name">Data Analyst Master Class</td>
+        <td>Novitech Research and Technology</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td class="cert-name">Business Analytics with Excel</td>
+        <td>Simplilearn</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Beyond the tools</div>
+    <h2 class="section-title">Soft skills I lean on.</h2>
+    <div class="soft-grid">
+      <div class="soft-item">Requirement Gathering</div>
+      <div class="soft-item">Analytical Thinking</div>
+      <div class="soft-item">Problem Solving</div>
+      <div class="soft-item">Team Collaboration</div>
+      <div class="soft-item">Adaptability</div>
+      <div class="soft-item">Time Management</div>
+      <div class="soft-item">Presentation Skills</div>
+      <div class="soft-item">Communication</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Let's talk data.</h2>
+      <p>Open to Business Analysis and Data Analytics roles and internships. Reach out — I reply fast.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:shakthibharathi1215@gmail.com">shakthibharathi1215@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+919025941350">+91 90259 41350</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shakthi-bharathi-9b226b0" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Shakthi Bharathi S · Built with intent, not a template.</div>
+  </div>
+</footer>
+
+</body>
+</html>
